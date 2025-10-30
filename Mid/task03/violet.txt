@@ -1,0 +1,5 @@
+violet -    52489C
+blue	-   4062BB
+aqua green - 59C3C3
+red - F45B69
+white - EBEBEB

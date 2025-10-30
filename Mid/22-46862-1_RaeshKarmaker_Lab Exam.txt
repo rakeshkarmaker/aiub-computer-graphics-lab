@@ -1,0 +1,216 @@
+=============================Question No 01===============================
+==========================================================================
+
+
+
+#include<windows.h>
+#include<iostream>
+#include<math.h>
+#include<GL/gl.h>
+#include<GL/glut.h>
+
+using namespace std;
+
+int X1, Y1, X2, Y2;
+
+void Bresenham(void) {
+    double dx = (X2 - X1), dy = (Y2 - Y1);
+    double dstart = (2 * dy - dx), dne = 2 * (dy - dx), de = 2 * dy;
+    double dnew = dstart, dold = 0;
+    float x = X1, y = Y1;
+
+    int second_last_x = X1, second_last_y = Y1; // Variables to store second-last pixel
+
+    glClear(GL_COLOR_BUFFER_BIT);
+    glBegin(GL_POINTS);
+    glVertex2d(x, y);
+
+    while (x < X2) {
+        // Storing current point as the second last one before updating x and y
+        second_last_x = x;
+        second_last_y = y;
+
+        // Print y when 120 < x < 500
+        if (x > 120 && x < 500) {
+            cout << "x = " << x << ", y = " << y << endl;
+        }
+
+        if (dnew >= 0) { // Move NE
+            x++;
+            y++;
+            dold = dnew;
+            dnew = dne;
+        } else { // Move E
+            x++;
+            dold = dnew;
+            dnew = de;
+        }
+        glVertex2d(x, y);
+    }
+
+    glEnd();    // Calculation and printing the sum of squares for the second-last pixel
+
+    cout << "The Second last pixel (x, y): (" << second_last_x << ", " << second_last_y << ")" << endl;
+    cout << "The Sum of squares of x & y for second last pixel: " << pow(second_last_x, 2) + pow(second_last_y, 2) << endl;
+    glFlush();
+
+
+}
+
+void myInit(void) {
+    glClearColor(0.0, 0.0, 0.0, 0.0);
+    glColor3f(0.0f, 0.0f, 1.0f);
+    glPointSize(4.0);
+    glMatrixMode(GL_PROJECTION);
+    glLoadIdentity();
+    gluOrtho2D(0.0, 640.0 *2, 0.0, 480.0 *2);
+}
+
+int main(int argc, char** argv) {
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(640 *2, 480 *2);
+    glutInitWindowPosition(100, 150);
+    glutCreateWindow("Bresenham's Mid Point Algorithm:");
+
+    cout << "Enter initial points:\t";
+    cin >> X1 >> Y1;
+    cout << "Enter final points:\t";
+    cin >> X2 >> Y2;
+    glutDisplayFunc(Bresenham);
+    myInit();
+    glutMainLoop();
+}
+
+
+
+
+
+=============================Question No 02===============================
+==========================================================================
+
+
+
+
+
+#include<Windows.h>       // for MS Windows
+#include<GL\glut.h>
+void init()
+{
+    glClearColor(0.5, 0.9, 0.4, 0.0);
+    glMatrixMode(GL_PROJECTION);
+    gluOrtho2D(0.0, 1280, 0.0, 720);
+}
+void houseDrawing()
+{
+    glClear(GL_COLOR_BUFFER_BIT);
+
+    //The roof
+    glColor3f(0.0, 0.0, 1.0);
+    glBegin(GL_POLYGON);
+    glVertex2i(210, 510);
+    glVertex2i(590, 510);
+    glVertex2i(690, 360);
+    glVertex2i(310, 340);
+    glEnd();
+
+    //the side
+    glColor3f(0.7, 0.2, 0.3);
+    glBegin(GL_POLYGON);
+    glVertex2i(110, 360);
+    glVertex2i(310, 360);
+    glVertex2i(310, 110);
+    glVertex2i(110, 110);
+    glEnd();
+
+    // Top of Front Wall
+    glColor3f(0.1, 0.5, 0.0);
+    glBegin(GL_TRIANGLES);
+    glVertex2i(210, 510);
+    glVertex2i(110, 360);
+    glVertex2i(310, 360);
+    glEnd();
+    // The Front Door
+    glColor3f(0.7, 0.2, 0.9);
+    glBegin(GL_POLYGON);
+    glVertex2i(160, 260);
+    glVertex2i(260, 260);
+    glVertex2i(260, 110);
+    glVertex2i(160, 110);
+    glEnd();
+
+    //The side Wall/
+    glColor3f(0.1, 0.2, 0.3);
+    glBegin(GL_POLYGON);
+    glVertex2i(310, 360);
+    glVertex2i(690, 360);
+    glVertex2i(690, 110);
+    glVertex2i(310, 110);
+    glEnd();
+
+    //the Door Lock
+    glColor3f(0.3, 0.7, 0.9);
+    glPointSize(15);
+    glBegin(GL_POINTS);
+    glVertex2i(175, 175);
+    glEnd();
+    // The left window
+    glColor3f(0.2, 0.4, 0.3);
+    glBegin(GL_POLYGON);
+    glVertex2i(335, 325);
+    glVertex2i(455, 325);
+    glVertex2i(455, 235);
+    glVertex2i(335, 235);
+    glEnd();
+    // line of window left
+    glColor3f(0.1, 0.7, 0.5);
+    glLineWidth(5);
+    glBegin(GL_LINES);
+    glVertex2i(395, 325);
+    glVertex2i(395, 235);
+    glVertex2i(335, 278);
+    glVertex2i(455, 278);
+    glEnd();
+    // The right window
+    glColor3f(0.2, 0.4, 0.3);
+    glBegin(GL_POLYGON);
+    glVertex2i(535, 325);
+    glVertex2i(655, 325);
+    glVertex2i(655, 235);
+    glVertex2i(535, 235);
+    glEnd();
+    // lines of window right
+    glColor3f(0.1, 0.7, 0.5);
+    glLineWidth(5);
+    glBegin(GL_LINES);
+    glVertex2i(595, 325);
+    glVertex2i(595, 235);
+    glVertex2i(535, 278);
+    glVertex2i(655, 278);
+    glEnd();
+
+    // Entrance Path
+    glColor3f(0.3, 0.5, 0.7);
+    glLineWidth(3);
+    glBegin(GL_POLYGON);
+    glVertex2i(155, 110);
+    glVertex2i(255, 110);
+    glVertex2i(205, 5);
+    glVertex2i(15, 5);
+    glEnd();
+
+    glFlush();
+}
+int main(int argc, char ** argv)
+{
+
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowPosition(0,0);
+
+    glutInitWindowSize(1280, 720);
+    glutCreateWindow("OpenGL House Drawing Lab exam:");
+    init();
+    glutDisplayFunc(houseDrawing);
+    glutMainLoop();
+}

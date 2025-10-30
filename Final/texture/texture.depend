@@ -1,0 +1,6 @@
+# depslib dependency file v1.0
+1736697195 source:d:\computer graphics lab\final\texture\main.cpp
+	<windows.h>
+	<GL/glut.h>
+	<cstdio>
+
